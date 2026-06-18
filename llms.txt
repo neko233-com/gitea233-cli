@@ -1,0 +1,41 @@
+# gitea233-cli
+# Agent-first CLI for Gitea server management
+# Version: 0.1.0
+# Docs: https://github.com/neko233-com/gitea233-cli
+
+## Commands
+
+- repo list [org] --json --page N --limit N --org ORG
+- repo create NAME --json --private --description DESC --auto-init
+- repo info OWNER/REPO --json
+- repo delete OWNER/REPO --confirm
+- user list --json --page N --limit N
+- user create --username USER --email EMAIL --password PASS --json
+- user info USERNAME --json
+- org list --json --page N --limit N
+- org create NAME --json --description DESC --full-name NAME
+- org info NAME --json
+- webhook list OWNER/REPO --json
+- webhook create OWNER/REPO --url URL --events EVENTS --secret SECRET --active
+- webhook delete OWNER/REPO HOOK-ID
+- jenkins trigger JOB-PATH
+- jenkins status JOB-PATH
+- jenkins logs JOB-PATH
+- jenkins open [JOB-PATH]
+- system info
+- system version
+- agent
+
+## Flags
+
+--json          Machine-readable JSON output
+--server URL    Gitea server (GITEA_SERVER env)
+--token TOKEN   API token (GITEA_TOKEN env)
+
+## Environment
+
+GITEA_SERVER    Gitea URL
+GITEA_TOKEN     API token
+JENKINS_URL     Jenkins URL
+JENKINS_USER    Jenkins user
+JENKINS_PASS    Jenkins password

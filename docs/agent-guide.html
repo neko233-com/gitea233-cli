@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Guide - gitea233-cli</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #fafafa; }
+        header { padding: 40px 0 30px; }
+        h1 { font-size: 2rem; margin-bottom: 8px; }
+        .breadcrumb { font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #0066cc; text-decoration: none; }
+        main { padding: 20px 0; }
+        h2 { font-size: 1.4rem; margin: 35px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+        code { font-family: "SF Mono", "Fira Code", monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 12px 0; font-size: 0.9rem; }
+        pre code { background: none; padding: 0; color: inherit; }
+        .tree { font-family: monospace; background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 15px 0; white-space: pre; font-size: 0.85rem; line-height: 1.8; }
+        .flow { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .flow ol { padding-left: 20px; }
+        .flow li { margin: 8px 0; }
+        .env-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .env-table td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+        .env-table td:first-child { font-family: monospace; font-weight: 600; width: 200px; }
+        .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        .tip { background: #d4edda; border-left: 4px solid #28a745; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        footer { text-align: center; padding: 40px 0; color: #999; font-size: 0.9rem; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="breadcrumb"><a href="index.html">gitea233-cli</a> / Agent Guide</div>
+        <h1>Agent Guide</h1>
+    </header>
+
+    <main>
+        <h2>Decision Tree</h2>
+        <div class="tree">User wants to manage repos
+├── List repos → gitea233-cli repo list [org] --json
+├── Create repo → gitea233-cli repo create <name> --json
+├── Get repo info → gitea233-cli repo info <owner/repo> --json
+└── Delete repo → gitea233-cli repo delete <owner/repo> --confirm
+
+User wants to manage users
+├── List users → gitea233-cli user list --json
+├── Create user → gitea233-cli user create --username <name> --email <email> --json
+└── Get user → gitea233-cli user info <username> --json
+
+User wants to manage orgs
+├── List orgs → gitea233-cli org list --json
+├── Create org → gitea233-cli org create <name> --json
+└── Get org → gitea233-cli org info <name> --json
+
+User wants to manage webhooks
+├── List webhooks → gitea233-cli webhook list <owner/repo> --json
+├── Create webhook → gitea233-cli webhook create <owner/repo> --url <url> --json
+└── Delete webhook → gitea233-cli webhook delete <owner/repo> <id>
+
+User wants to trigger Jenkins
+├── Trigger build → gitea233-cli jenkins trigger <job-path>
+├── Check status → gitea233-cli jenkins status <job-path>
+└── Get logs → gitea233-cli jenkins logs <job-path></div>
+
+        <h2>JSON Output</h2>
+        <p>All commands support <code>--json</code> for structured output. Use this for machine parsing.</p>
+        <pre><code>gitea233-cli repo list --org myorg --json
+{
+  "full_name": "myorg/repo",
+  "private": false,
+  "description": "A repo",
+  ...
+}</code></pre>
+
+        <h2>Authentication</h2>
+        <pre><code>export GITEA_SERVER="https://gitea.neko233.com"
+export GITEA_TOKEN="your-api-token"
+export JENKINS_URL="http://192.168.110.42:8080"
+export JENKINS_USER="root"
+export JENKINS_PASS="your-password"</code></pre>
+
+        <h2>Environment Variables</h2>
+        <table class="env-table">
+            <tr><td><code>GITEA_SERVER</code></td><td>Gitea server URL (default: https://gitea.neko233.com)</td></tr>
+            <tr><td><code>GITEA_TOKEN</code></td><td>Gitea API token</td></tr>
+            <tr><td><code>JENKINS_URL</code></td><td>Jenkins server URL (default: http://192.168.110.42:8080)</td></tr>
+            <tr><td><code>JENKINS_USER</code></td><td>Jenkins username</td></tr>
+            <tr><td><code>JENKINS_PASS</code></td><td>Jenkins password</td></tr>
+        </table>
+
+        <h2>Workflow: Agent Automation</h2>
+        <div class="flow">
+            <h3>Full Automation Pipeline</h3>
+            <ol>
+                <li><strong>Authenticate:</strong> <code>export GITEA_TOKEN="your-token"</code></li>
+                <li><strong>List repos:</strong> <code>gitea233-cli repo list --org myorg --json</code></li>
+                <li><strong>Create repo:</strong> <code>gitea233-cli repo create myorg/new-repo --json</code></li>
+                <li><strong>Set webhook:</strong> <code>gitea233-cli webhook create myorg/new-repo --url https://ci.example.com/hook</code></li>
+                <li><strong>Trigger build:</strong> <code>gitea233-cli jenkins trigger myorg/new-repo pipeline</code></li>
+            </ol>
+        </div>
+
+        <div class="flow">
+            <h3>Jenkins CI Integration</h3>
+            <ol>
+                <li><strong>Trigger:</strong> <code>gitea233-cli jenkins trigger owner/repo job-name</code></li>
+                <li><strong>Check status:</strong> <code>gitea233-cli jenkins status owner/repo job-name</code></li>
+                <li><strong>Get logs:</strong> <code>gitea233-cli jenkins logs owner/repo job-name</code></li>
+            </ol>
+        </div>
+
+        <h2>Jenkins Integration Details</h2>
+        <div class="note">
+            <strong>Note:</strong> Jenkins uses basic auth + crumb issuer for security. The CLI handles this automatically.
+        </div>
+        <pre><code># The CLI automatically:
+# 1. Gets crumb from /crumbIssuer/api/json
+# 2. Sends POST to /job/{path}/build with Jenkins-Crumb header
+# 3. Job paths are URL-encoded:
+#    job/服务器 Go/game-config-editor-server</code></pre>
+
+        <h2>API Reference</h2>
+        <h3>Gitea API Endpoints</h3>
+        <table class="env-table">
+            <tr><td><code>/api/v1/repos/search</code></td><td>Search repositories</td></tr>
+            <tr><td><code>/api/v1/repos/{owner}/{repo}</code></td><td>Get repository details</td></tr>
+            <tr><td><code>/api/v1/users/{username}</code></td><td>Get user details</td></tr>
+            <tr><td><code>/api/v1/admin/users</code></td><td>List/create admin users</td></tr>
+            <tr><td><code>/api/v1/orgs/{name}</code></td><td>Get organization details</td></tr>
+            <tr><td><code>/api/v1/orgs/{name}/repos</code></td><td>List org repositories</td></tr>
+            <tr><td><code>/api/v1/repos/{owner}/{repo}/hooks</code></td><td>Manage webhooks</td></tr>
+            <tr><td><code>/api/v1/version</code></td><td>Get Gitea version</td></tr>
+        </table>
+
+        <h3>Authentication</h3>
+        <p>Token-based: <code>Authorization: token {your-token}</code></p>
+
+        <h2>More Examples</h2>
+        <div class="flow">
+            <h3>Create repo + set webhook + trigger build</h3>
+            <pre><code>gitea233-cli repo create myorg/new-project --json
+gitea233-cli webhook create myorg/new-project --url https://ci.example.com/hook
+gitea233-cli jenkins trigger myorg/new-project pipeline</code></pre>
+        </div>
+
+        <div class="flow">
+            <h3>Batch repo operations</h3>
+            <pre><code>for repo in repo1 repo2 repo3; do
+  gitea233-cli repo create "myorg/$repo" --json
+done</code></pre>
+        </div>
+
+        <div class="flow">
+            <h3>Monitor Jenkins</h3>
+            <pre><code>gitea233-cli jenkins trigger myorg/repo deploy
+sleep 10
+gitea233-cli jenkins status myorg/repo</code></pre>
+        </div>
+
+        <div class="tip">
+            <strong>Tip:</strong> Always use <code>--json</code> when parsing output programmatically.
+        </div>
+    </main>
+
+    <footer>
+        <p>gitea233-cli &mdash; <a href="index.html">Back to Home</a></p>
+    </footer>
+</body>
+</html>

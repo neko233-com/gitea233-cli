@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commands Reference - gitea233-cli</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #fafafa; }
+        header { padding: 40px 0 30px; }
+        h1 { font-size: 2rem; margin-bottom: 8px; }
+        .breadcrumb { font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #0066cc; text-decoration: none; }
+        main { padding: 20px 0; }
+        h2 { font-size: 1.4rem; margin: 35px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+        code { font-family: "SF Mono", "Fira Code", monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 12px 0; font-size: 0.9rem; }
+        pre code { background: none; padding: 0; color: inherit; }
+        .cmd-block { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 15px 0; }
+        .cmd-block h3 { margin-top: 0; }
+        .cmd-block code { background: #e8f4fd; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background: #f5f5f5; font-weight: 600; }
+        footer { text-align: center; padding: 40px 0; color: #999; font-size: 0.9rem; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+        a { color: #0066cc; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="breadcrumb"><a href="index.html">gitea233-cli</a> / Commands Reference</div>
+        <h1>Commands Reference</h1>
+    </header>
+
+    <main>
+        <h2>Global Flags</h2>
+        <table>
+            <tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+            <tr><td><code>--server URL</code></td><td>Gitea server URL</td></tr>
+            <tr><td><code>--token TOKEN</code></td><td>API token</td></tr>
+        </table>
+
+        <h2>Repository Commands</h2>
+
+        <div class="cmd-block">
+            <h3>repo list [org]</h3>
+            <p>List repositories. Without args, lists authenticated user's repos.</p>
+            <table>
+                <tr><th>Flag</th><th>Default</th><th>Description</th></tr>
+                <tr><td><code>--org</code></td><td></td><td>Organization name</td></tr>
+                <tr><td><code>--page</code></td><td>1</td><td>Page number</td></tr>
+                <tr><td><code>--limit</code></td><td>50</td><td>Results per page</td></tr>
+            </table>
+            <pre><code>gitea233-cli repo list --org myorg --json</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>repo create &lt;name&gt;</h3>
+            <p>Create a repository. Use "org/repo" format for org repos.</p>
+            <table>
+                <tr><th>Flag</th><th>Default</th><th>Description</th></tr>
+                <tr><td><code>--private</code></td><td>false</td><td>Private repository</td></tr>
+                <tr><td><code>--description</code></td><td></td><td>Repository description</td></tr>
+                <tr><td><code>--auto-init</code></td><td>true</td><td>Initialize with README</td></tr>
+            </table>
+            <pre><code>gitea233-cli repo create myorg/new-repo --description "My project"</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>repo info &lt;owner/repo&gt;</h3>
+            <p>Get repository details.</p>
+            <pre><code>gitea233-cli repo info myorg/myrepo --json</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>repo delete &lt;owner/repo&gt;</h3>
+            <p>Delete a repository. Requires <code>--confirm</code>.</p>
+            <pre><code>gitea233-cli repo delete myorg/myrepo --confirm</code></pre>
+        </div>
+
+        <h2>User Commands</h2>
+
+        <div class="cmd-block">
+            <h3>user list</h3>
+            <p>List all users (admin only).</p>
+            <table>
+                <tr><th>Flag</th><th>Default</th><th>Description</th></tr>
+                <tr><td><code>--page</code></td><td>1</td><td>Page number</td></tr>
+                <tr><td><code>--limit</code></td><td>50</td><td>Results per page</td></tr>
+            </table>
+            <pre><code>gitea233-cli user list --json</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>user create</h3>
+            <p>Create a user (admin only).</p>
+            <table>
+                <tr><th>Flag</th><th>Description</th></tr>
+                <tr><td><code>--username</code></td><td>Username (required)</td></tr>
+                <tr><td><code>--email</code></td><td>Email</td></tr>
+                <tr><td><code>--password</code></td><td>Password</td></tr>
+            </table>
+            <pre><code>gitea233-cli user create --username bob --email bob@example.com</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>user info &lt;username&gt;</h3>
+            <p>Get user details.</p>
+            <pre><code>gitea233-cli user info bob --json</code></pre>
+        </div>
+
+        <h2>Organization Commands</h2>
+
+        <div class="cmd-block">
+            <h3>org list</h3>
+            <p>List all organizations.</p>
+            <pre><code>gitea233-cli org list --json</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>org create &lt;name&gt;</h3>
+            <p>Create an organization.</p>
+            <table>
+                <tr><th>Flag</th><th>Description</th></tr>
+                <tr><td><code>--description</code></td><td>Organization description</td></tr>
+                <tr><td><code>--full-name</code></td><td>Organization full name</td></tr>
+            </table>
+            <pre><code>gitea233-cli org create myorg --description "My team"</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>org info &lt;name&gt;</h3>
+            <p>Get organization details.</p>
+            <pre><code>gitea233-cli org info myorg --json</code></pre>
+        </div>
+
+        <h2>Webhook Commands</h2>
+
+        <div class="cmd-block">
+            <h3>webhook list &lt;owner/repo&gt;</h3>
+            <p>List webhooks for a repository.</p>
+            <pre><code>gitea233-cli webhook list myorg/myrepo --json</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>webhook create &lt;owner/repo&gt;</h3>
+            <p>Create a webhook.</p>
+            <table>
+                <tr><th>Flag</th><th>Default</th><th>Description</th></tr>
+                <tr><td><code>--url</code></td><td></td><td>Webhook URL (required)</td></tr>
+                <tr><td><code>--events</code></td><td>push</td><td>Events to trigger on</td></tr>
+                <tr><td><code>--secret</code></td><td></td><td>Webhook secret</td></tr>
+                <tr><td><code>--active</code></td><td>true</td><td>Webhook active</td></tr>
+            </table>
+            <pre><code>gitea233-cli webhook create myorg/myrepo --url https://ci.example.com/hook</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>webhook delete &lt;owner/repo&gt; &lt;hook-id&gt;</h3>
+            <p>Delete a webhook.</p>
+            <pre><code>gitea233-cli webhook delete myorg/myrepo 1</code></pre>
+        </div>
+
+        <h2>Jenkins Commands</h2>
+
+        <div class="cmd-block">
+            <h3>jenkins trigger &lt;job-path&gt;</h3>
+            <p>Trigger a Jenkins build.</p>
+            <pre><code>gitea233-cli jenkins trigger job/Go/my-pipeline</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>jenkins status &lt;job-path&gt;</h3>
+            <p>Get build status.</p>
+            <pre><code>gitea233-cli jenkins status job/Go/my-pipeline</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>jenkins logs &lt;job-path&gt;</h3>
+            <p>Get console output.</p>
+            <pre><code>gitea233-cli jenkins logs job/Go/my-pipeline</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>jenkins open [job-path]</h3>
+            <p>Open Jenkins in browser.</p>
+            <pre><code>gitea233-cli jenkins open job/Go/my-pipeline</code></pre>
+        </div>
+
+        <h2>System Commands</h2>
+
+        <div class="cmd-block">
+            <h3>system info</h3>
+            <p>Show system and server information.</p>
+            <pre><code>gitea233-cli system info</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>system version</h3>
+            <p>Show CLI version.</p>
+            <pre><code>gitea233-cli system version</code></pre>
+        </div>
+
+        <div class="cmd-block">
+            <h3>agent</h3>
+            <p>Print agent decision tree.</p>
+            <pre><code>gitea233-cli agent</code></pre>
+        </div>
+    </main>
+
+    <footer>
+        <p>gitea233-cli &mdash; <a href="index.html">Back to Home</a></p>
+    </footer>
+</body>
+</html>

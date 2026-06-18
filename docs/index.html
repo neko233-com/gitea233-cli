@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gitea233-cli</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #fafafa; }
+        header { text-align: center; padding: 60px 0 40px; }
+        h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
+        .subtitle { font-size: 1.2rem; color: #666; margin-bottom: 30px; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin: 0 4px; }
+        .badge-green { background: #d4edda; color: #155724; }
+        .badge-blue { background: #cce5ff; color: #004085; }
+        .badge-orange { background: #fff3cd; color: #856404; }
+        main { padding: 20px 0; }
+        h2 { font-size: 1.5rem; margin: 40px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.2rem; margin: 25px 0 10px; }
+        code { font-family: "SF Mono", "Fira Code", monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 15px 0; }
+        pre code { background: none; padding: 0; color: inherit; }
+        .cmd-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .cmd-table th, .cmd-table td { padding: 10px 15px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        .cmd-table th { background: #f5f5f5; font-weight: 600; }
+        .cmd-table tr:hover { background: #f9f9f9; }
+        .install-section { background: #fff; padding: 25px; border-radius: 8px; border: 1px solid #e0e0e0; margin: 20px 0; }
+        .env-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .env-table td { padding: 8px 12px; border-bottom: 1px solid #e0e0e0; }
+        .env-table td:first-child { font-family: monospace; font-weight: 600; width: 180px; }
+        footer { text-align: center; padding: 40px 0; color: #999; font-size: 0.9rem; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>gitea233-cli</h1>
+        <p class="subtitle">Agent-first CLI for controlling your Gitea server</p>
+        <span class="badge badge-green">v0.1.0</span>
+        <span class="badge badge-blue">Go</span>
+        <span class="badge badge-orange">MIT</span>
+    </header>
+
+    <main>
+        <h2>Install</h2>
+        <div class="install-section">
+            <h3>macOS / Linux</h3>
+            <pre><code>curl -sSL https://raw.githubusercontent.com/neko233-com/gitea233-cli/main/scripts/install.sh | bash</code></pre>
+
+            <h3>Windows (PowerShell)</h3>
+            <pre><code>irm https://raw.githubusercontent.com/neko233-com/gitea233-cli/main/scripts/install.ps1 | iex</code></pre>
+
+            <h3>Go</h3>
+            <pre><code>go install github.com/neko233-com/gitea233-cli@latest</code></pre>
+
+            <h3>From Release</h3>
+            <p>Download the latest binary from <a href="https://github.com/neko233-com/gitea233-cli/releases">GitHub Releases</a>.</p>
+        </div>
+
+        <h2>Quick Start</h2>
+        <pre><code>export GITEA_SERVER="https://gitea.neko233.com"
+export GITEA_TOKEN="your-token"
+
+# List repos
+gitea233-cli repo list --org myorg
+
+# Create repo
+gitea233-cli repo create myorg/new-repo
+
+# Trigger Jenkins
+gitea233-cli jenkins trigger myorg/repo job-name</code></pre>
+
+        <h2>Commands</h2>
+        <h3>Repository</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>repo list [org]</code></td><td>List repositories</td><td><code>repo list --org myorg --json</code></td></tr>
+                <tr><td><code>repo create &lt;name&gt;</code></td><td>Create a repository</td><td><code>repo create org/new-repo --private</code></td></tr>
+                <tr><td><code>repo info &lt;owner/repo&gt;</code></td><td>Get repo details</td><td><code>repo info myorg/myrepo</code></td></tr>
+                <tr><td><code>repo delete &lt;owner/repo&gt;</code></td><td>Delete a repository</td><td><code>repo delete myorg/myrepo --confirm</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>User</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>user list</code></td><td>List all users</td><td><code>user list --json</code></td></tr>
+                <tr><td><code>user create</code></td><td>Create a user</td><td><code>user create --username bob --email bob@example.com</code></td></tr>
+                <tr><td><code>user info &lt;username&gt;</code></td><td>Get user details</td><td><code>user info bob</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Organization</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>org list</code></td><td>List organizations</td><td><code>org list --json</code></td></tr>
+                <tr><td><code>org create &lt;name&gt;</code></td><td>Create an organization</td><td><code>org create myorg --description "My team"</code></td></tr>
+                <tr><td><code>org info &lt;name&gt;</code></td><td>Get org details</td><td><code>org info myorg</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Webhook</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>webhook list &lt;owner/repo&gt;</code></td><td>List webhooks</td><td><code>webhook list myorg/myrepo</code></td></tr>
+                <tr><td><code>webhook create &lt;owner/repo&gt;</code></td><td>Create a webhook</td><td><code>webhook create myorg/myrepo --url https://ci.example.com/hook</code></td></tr>
+                <tr><td><code>webhook delete &lt;owner/repo&gt; &lt;id&gt;</code></td><td>Delete a webhook</td><td><code>webhook delete myorg/myrepo 1</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Jenkins</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><code>jenkins trigger &lt;job-path&gt;</code></td><td>Trigger build</td><td><code>jenkins trigger job/Go/my-pipeline</code></td></tr>
+                <tr><td><code>jenkins status &lt;job-path&gt;</code></td><td>Get build status</td><td><code>jenkins status job/Go/my-pipeline</code></td></tr>
+                <tr><td><code>jenkins logs &lt;job-path&gt;</code></td><td>Get console output</td><td><code>jenkins logs job/Go/my-pipeline</code></td></tr>
+                <tr><td><code>jenkins open [job-path]</code></td><td>Open in browser</td><td><code>jenkins open job/Go/my-pipeline</code></td></tr>
+            </tbody>
+        </table>
+
+        <h3>System</h3>
+        <table class="cmd-table">
+            <thead><tr><th>Command</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><code>system info</code></td><td>Show system and server info</td></tr>
+                <tr><td><code>system version</code></td><td>Show CLI version</td></tr>
+                <tr><td><code>agent</code></td><td>Print agent decision tree</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Flags</h2>
+        <table class="env-table">
+            <tr><td><code>--json</code></td><td>Machine-readable JSON output</td></tr>
+            <tr><td><code>--server URL</code></td><td>Gitea server URL (or <code>GITEA_SERVER</code> env)</td></tr>
+            <tr><td><code>--token TOKEN</code></td><td>API token (or <code>GITEA_TOKEN</code> env)</td></tr>
+        </table>
+
+        <h2>Environment Variables</h2>
+        <table class="env-table">
+            <tr><td><code>GITEA_SERVER</code></td><td>Gitea server URL</td></tr>
+            <tr><td><code>GITEA_TOKEN</code></td><td>Gitea API token</td></tr>
+            <tr><td><code>JENKINS_URL</code></td><td>Jenkins server URL</td></tr>
+            <tr><td><code>JENKINS_USER</code></td><td>Jenkins username</td></tr>
+            <tr><td><code>JENKINS_PASS</code></td><td>Jenkins password</td></tr>
+        </table>
+
+        <h2>Agent Automation</h2>
+        <pre><code># List repos as JSON
+gitea233-cli repo list --org myorg --json
+
+# Create repo
+gitea233-cli repo create myorg/new-repo --json
+
+# Set webhook for CI
+gitea233-cli webhook create myorg/new-repo --url https://ci.example.com/hook
+
+# Trigger build
+gitea233-cli jenkins trigger myorg/new-repo pipeline</code></pre>
+
+        <h2>Links</h2>
+        <ul>
+            <li><a href="https://github.com/neko233-com/gitea233-cli">GitHub</a></li>
+            <li><a href="https://github.com/neko233-com/gitea233-cli/releases">Releases</a></li>
+            <li><a href="agent-guide.html">Agent Guide</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        <p>gitea233-cli &mdash; MIT License</p>
+    </footer>
+</body>
+</html>

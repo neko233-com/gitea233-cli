@@ -1,0 +1,67 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Run GoReleaser
+        uses: goreleaser/goreleaser-action@v6
+        with:
+          distribution: goreleaser
+          version: '~> v2'
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  trigger-jenkins:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Jenkins Build
+        run: |
+          set -euo pipefail
+
+          JENKINS_URL="${JENKINS_URL:-http://192.168.110.42:8080}"
+          JENKINS_USER="${JENKINS_USER:-root}"
+          JENKINS_PASS="${JENKINS_PASS}"
+          JOB_PATH="${JENKINS_JOB:-job/%E6%9C%8D%E5%8A%A1%E5%99%A8%20Go/job/game-config-editor-server}"
+
+          if [ -z "$JENKINS_PASS" ]; then
+            echo "JENKINS_PASS not set, skipping Jenkins trigger"
+            exit 0
+          fi
+
+          CRUMB=$(curl -s -u "${JENKINS_USER}:${JENKINS_PASS}" \
+            -c /tmp/jenkins-cookies.txt \
+            "${JENKINS_URL}/crumbIssuer/api/json" | jq -r '.crumb')
+
+          COOKIE=$(grep JSESSIONID /tmp/jenkins-cookies.txt | awk '{print $NF}')
+
+          curl -s -o /dev/null -w "%{http_code}" \
+            -u "${JENKINS_USER}:${JENKINS_PASS}" \
+            -b "JSESSIONID.35debec3=${COOKIE}" \
+            -H "Jenkins-Crumb: ${CRUMB}" \
+            -X POST \
+            "${JENKINS_URL}/${JOB_PATH}/build"
+
+          echo "Jenkins build triggered"
+        env:
+          JENKINS_URL: ${{ secrets.JENKINS_URL }}
+          JENKINS_USER: ${{ secrets.JENKINS_USER }}
+          JENKINS_PASS: ${{ secrets.JENKINS_PASS }}

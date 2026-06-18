@@ -1,0 +1,32 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+gitea233-cli
+
+# Test binary
+*.test
+
+# Output
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+cookies.txt
+*.tmp
+
+# Env
+.env
+.env.local

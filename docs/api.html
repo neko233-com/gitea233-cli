@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - gitea233-cli</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 960px; margin: 0 auto; padding: 20px; background: #fafafa; }
+        header { padding: 40px 0 30px; }
+        h1 { font-size: 2rem; margin-bottom: 8px; }
+        .breadcrumb { font-size: 0.9rem; color: #666; }
+        .breadcrumb a { color: #0066cc; text-decoration: none; }
+        main { padding: 20px 0; }
+        h2 { font-size: 1.4rem; margin: 35px 0 12px; padding-bottom: 6px; border-bottom: 2px solid #e0e0e0; }
+        h3 { font-size: 1.1rem; margin: 20px 0 8px; }
+        code { font-family: "SF Mono", "Fira Code", monospace; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 12px 0; font-size: 0.9rem; }
+        pre code { background: none; padding: 0; color: inherit; }
+        .endpoint { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; margin: 12px 0; }
+        .endpoint h4 { font-size: 1rem; margin-bottom: 8px; }
+        .method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; color: #fff; margin-right: 8px; }
+        .get { background: #28a745; }
+        .post { background: #007bff; }
+        .put { background: #ffc107; color: #333; }
+        .delete { background: #dc3545; }
+        .path { font-family: monospace; font-size: 0.95rem; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background: #f5f5f5; font-weight: 600; }
+        .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+        footer { text-align: center; padding: 40px 0; color: #999; font-size: 0.9rem; border-top: 1px solid #e0e0e0; margin-top: 40px; }
+        a { color: #0066cc; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="breadcrumb"><a href="index.html">gitea233-cli</a> / API Reference</div>
+        <h1>API Reference</h1>
+    </header>
+
+    <main>
+        <div class="note">
+            <strong>Base URL:</strong> <code>https://gitea.neko233.com</code> (configurable via <code>--server</code> or <code>GITEA_SERVER</code>)
+        </div>
+
+        <h2>Authentication</h2>
+        <p>All API calls require a token in the <code>Authorization</code> header:</p>
+        <pre><code>Authorization: token {your-api-token}</code></pre>
+
+        <h2>Repositories</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/repos/search</span></h4>
+            <p>Search repositories.</p>
+            <table>
+                <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>q</code></td><td>string</td><td>Search query</td></tr>
+                <tr><td><code>page</code></td><td>int</td><td>Page number (default: 1)</td></tr>
+                <tr><td><code>limit</code></td><td>int</td><td>Results per page (default: 50)</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/repos/{owner}/{repo}</span></h4>
+            <p>Get repository details.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/api/v1/user/repos</span></h4>
+            <p>Create a repository for the authenticated user.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>name</code></td><td>string</td><td>Repository name (required)</td></tr>
+                <tr><td><code>private</code></td><td>bool</td><td>Private repository</td></tr>
+                <tr><td><code>description</code></td><td>string</td><td>Description</td></tr>
+                <tr><td><code>auto_init</code></td><td>bool</td><td>Initialize with README</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/api/v1/orgs/{org}/repos</span></h4>
+            <p>Create a repository in an organization.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method delete">DELETE</span> <span class="path">/api/v1/repos/{owner}/{repo}</span></h4>
+            <p>Delete a repository.</p>
+        </div>
+
+        <h2>Users</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/users/{username}</span></h4>
+            <p>Get user details.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/admin/users</span></h4>
+            <p>List all users (admin only).</p>
+            <table>
+                <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>page</code></td><td>int</td><td>Page number</td></tr>
+                <tr><td><code>limit</code></td><td>int</td><td>Results per page</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/api/v1/admin/users</span></h4>
+            <p>Create a user (admin only).</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>username</code></td><td>string</td><td>Username (required)</td></tr>
+                <tr><td><code>email</code></td><td>string</td><td>Email</td></tr>
+                <tr><td><code>password</code></td><td>string</td><td>Password</td></tr>
+            </table>
+        </div>
+
+        <h2>Organizations</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/orgs</span></h4>
+            <p>List all organizations.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/orgs/{name}</span></h4>
+            <p>Get organization details.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/api/v1/orgs</span></h4>
+            <p>Create an organization.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>name</code></td><td>string</td><td>Organization name (required)</td></tr>
+                <tr><td><code>description</code></td><td>string</td><td>Description</td></tr>
+                <tr><td><code>full_name</code></td><td>string</td><td>Full name</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/orgs/{name}/repos</span></h4>
+            <p>List organization repositories.</p>
+        </div>
+
+        <h2>Webhooks</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/repos/{owner}/{repo}/hooks</span></h4>
+            <p>List webhooks for a repository.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/api/v1/repos/{owner}/{repo}/hooks</span></h4>
+            <p>Create a webhook.</p>
+            <table>
+                <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+                <tr><td><code>active</code></td><td>bool</td><td>Webhook active</td></tr>
+                <tr><td><code>config.url</code></td><td>string</td><td>Webhook URL (required)</td></tr>
+                <tr><td><code>config.content_type</code></td><td>string</td><td>Content type (json)</td></tr>
+                <tr><td><code>config.secret</code></td><td>string</td><td>Secret</td></tr>
+                <tr><td><code>events</code></td><td>string[]</td><td>Events (push, create, etc.)</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method delete">DELETE</span> <span class="path">/api/v1/repos/{owner}/{repo}/hooks/{id}</span></h4>
+            <p>Delete a webhook.</p>
+        </div>
+
+        <h2>System</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/api/v1/version</span></h4>
+            <p>Get Gitea version.</p>
+        </div>
+
+        <h2>Jenkins API</h2>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/crumbIssuer/api/json</span></h4>
+            <p>Get Jenkins crumb for CSRF protection.</p>
+            <pre><code>{
+  "crumb": "abc123...",
+  "crumbRequestField": "Jenkins-Crumb"
+}</code></pre>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method post">POST</span> <span class="path">/job/{path}/build</span></h4>
+            <p>Trigger a Jenkins build. Requires basic auth + crumb header.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/job/{path}/lastBuild/api/json</span></h4>
+            <p>Get last build info.</p>
+        </div>
+
+        <div class="endpoint">
+            <h4><span class="method get">GET</span> <span class="path">/job/{path}/lastBuild/consoleText</span></h4>
+            <p>Get build console output.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>gitea233-cli &mdash; <a href="index.html">Back to Home</a></p>
+    </footer>
+</body>
+</html>
