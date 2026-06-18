@@ -6,7 +6,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -113,10 +112,4 @@ func mustArgs(cmd *cobra.Command, args []string, min int) error {
 		return fmt.Errorf("requires at least %d argument(s), got %d", min, len(args))
 	}
 	return nil
-}
-
-func runCmd(name string, args ...string) (string, error) {
-	cmd := exec.Command(name, args...)
-	out, err := cmd.CombinedOutput()
-	return string(out), err
 }
